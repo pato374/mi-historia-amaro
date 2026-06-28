@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Historia — Amaro</title>
+<!-- Fuentes de Google (requiere internet) -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Fuentes de respaldo si no hay internet */
+body { font-family: 'Lora', Georgia, 'Times New Roman', serif; }
+h1,h2,.page-heading,.card-label,.main-title,.env-label,.story p:first-child::first-letter,
+.story-fin,.metas-fin,.mn,.back-btn { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
+</style>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --gold:#c8a020; --red:#8b1a1a; --green:#2a5c2a;
+  --cream:#fdf6e3; --ink:#1e0e04;
+}
+html,body{width:100%;min-height:100vh;font-family:'Lora',serif;background:#3a1e0a;overflow-x:hidden;}
+
+/* ── PANTALLAS ── */
+.screen{display:none;min-height:100vh;}
+.screen.active{display:flex;flex-direction:column;}
+
+/* ════════ MESA ════════ */
+#home{
+  position:relative;align-items:center;padding-bottom:70px;
+  background:
+    repeating-linear-gradient(91deg,transparent 0,transparent 20px,rgba(0,0,0,.06) 20px,rgba(0,0,0,.06) 21px),
+    repeating-linear-gradient(89deg,transparent 0,transparent 45px,rgba(255,255,255,.025) 45px,rgba(255,255,255,.025) 46px),
+    radial-gradient(ellipse 130% 90% at 58% 42%,#cc7a30 0%,#9a5018 38%,#622c08 68%,#301208 100%);
+}
+#home::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 50% at 58% 38%,rgba(255,215,140,.40) 0%,rgba(255,190,100,.12) 48%,transparent 72%);}
+#home::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px rgba(0,0,0,.60);}
+
+.cloth{position:absolute;top:-20px;left:-50px;width:360px;height:460px;
+  background:repeating-conic-gradient(#d5cbbf 0% 25%,#ede4d4 25% 50%) 0 0/34px 34px;
+  opacity:.80;transform:rotate(-7deg) skewY(3deg);border-radius:0 28px 42px 0;
+  box-shadow:5px 7px 26px rgba(0,0,0,.38);}
+.deco-corner{position:absolute;top:16px;right:22px;display:flex;align-items:flex-start;gap:10px;}
+.branch{font-size:2.5rem;transform:rotate(22deg);filter:drop-shadow(1px 2px 4px rgba(0,0,0,.45));}
+.bowl{width:66px;height:56px;
+  background:radial-gradient(ellipse at 40% 35%,#b46a28 0%,#7a3e10 55%,#4a2008 100%);
+  border-radius:50%;box-shadow:2px 4px 14px rgba(0,0,0,.52),inset -3px -4px 9px rgba(0,0,0,.30);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;gap:3px;}
+.deco2{position:absolute;bottom:44px;left:190px;display:flex;gap:9px;opacity:.68;}
+.deco2 span{font-size:1.7rem;filter:drop-shadow(1px 2px 3px rgba(0,0,0,.5));}
+
+.main-title{position:relative;z-index:10;margin-top:52px;text-align:center;
+  color:#f5d0a0;font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.2rem);font-weight:700;letter-spacing:.06em;
+  text-shadow:0 2px 14px rgba(0,0,0,.75);}
+.main-title span{display:block;font-size:.37em;font-weight:400;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-style:italic;}
+
+/* ── SOBRES EN LA MESA ── */
+.cards-row{position:relative;z-index:10;display:flex;align-items:flex-end;
+  justify-content:center;gap:40px;margin-top:56px;width:100%;max-width:1000px;flex-wrap:wrap;}
+
+.env-btn{background:none;border:none;padding:0;cursor:pointer;position:relative;
+  flex-shrink:0;transition:transform .3s ease;}
+.env-btn.left {transform:rotate(3deg);}
+.env-btn.right{transform:rotate(-3deg);}
+.env-btn:hover{transform:translateY(-14px) rotate(0deg)!important;
+  filter:drop-shadow(0 22px 40px rgba(0,0,0,.80));}
+
+/* Sobre: cuerpo rectangular */
+.envelope{
+  position:relative;
+  width:230px;
+  filter:drop-shadow(0 10px 28px rgba(0,0,0,.65));
+}
+.env-body-rect{
+  width:230px;height:170px;
+  background:linear-gradient(170deg,#fdf6e3 55%,#f0e4c8 100%);
+  border-radius:3px;
+  border:1px solid rgba(160,110,40,.22);
+  position:relative;overflow:visible;
+}
+/* líneas X internas del sobre */
+.env-body-rect::before,.env-body-rect::after{
+  content:'';position:absolute;bottom:0;
+  border-bottom:1px solid rgba(180,130,60,.12);
+}
+.env-body-rect::before{left:0;right:50%;transform-origin:bottom left;transform:rotate(-35deg) scaleX(1.8);}
+.env-body-rect::after {left:50%;right:0;transform-origin:bottom right;transform:rotate(35deg) scaleX(1.8);}
+
+/* SOLAPA — triángulo en la parte SUPERIOR del sobre, apuntando hacia ABAJO */
+.env-flap{
+  position:absolute;
+  top:0;left:0;right:0;
+  height:70px;
+  overflow:hidden;
+  transform-origin:top center;
+  /* cerrado: solapa cuelga hacia abajo desde arriba */
+  transform:rotateX(0deg);
+  transition:transform .6s cubic-bezier(.4,0,.2,1);
+  z-index:6;
+}
+/* Triángulo apunta hacia ABAJO (border-top = color) */
+.env-flap-tri{
+  width:0;height:0;
+  margin:0 auto;
+  border-left:115px solid transparent;
+  border-right:115px solid transparent;
+  border-top:70px solid #e0cfa8;
+  position:relative;top:0;
+}
+/* al abrir: la solapa gira hacia arriba sobre el borde superior */
+.env-btn.opening .env-flap{transform:rotateX(-170deg);}
+
+/* Texto en la mitad baja del sobre (debajo de la solapa) */
+.env-label{
+  position:absolute;bottom:36px;left:0;right:0;
+  text-align:center;
+  font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:700;
+  color:#1e0e04;letter-spacing:.03em;pointer-events:none;z-index:4;
+}
+
+/* lacre en el centro del sobre (sobre la solapa) */
+.env-seal{
+  position:absolute;top:17px;left:50%;transform:translateX(-50%);
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;z-index:8;
+  box-shadow:0 3px 10px rgba(0,0,0,.5);
+}
+
+.env-btn.center .envelope{width:260px;}
+.env-btn.center .env-body-rect{width:260px;}
+.env-btn.center .env-flap-tri{border-left-width:130px;border-right-width:130px;}
+.env-btn.center .env-label{font-size:2.05rem;}
+
+.foot-home{position:relative;z-index:10;margin-top:72px;text-align:center;
+  color:rgba(245,208,160,.50);font-size:.78rem;letter-spacing:.2em;
+  text-transform:uppercase;font-style:italic;}
+
+/* ════════ SIN OVERLAY — animación en la propia carta ════════ */
+/* (no se usa overlay separado — la animación es en el botón mismo) */
+
+/* ════════ PÁGINAS INTERNAS ════════ */
+.paper-page{
+  background:
+    radial-gradient(ellipse at 20% 10%,rgba(210,180,100,.35) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 90%,rgba(190,150,80,.30) 0%,transparent 45%),
+    #f2e8cd;
+  position:relative;
+}
+.paper-page::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(0deg,transparent 0,transparent 28px,rgba(180,140,60,.07) 28px,rgba(180,140,60,.07) 29px);}
+.paper-page::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  box-shadow:inset 0 0 60px rgba(120,70,10,.25),inset 0 0 120px rgba(80,40,5,.12);}
+
+.paper-green{
+  background:
+    radial-gradient(ellipse at 20% 10%,rgba(140,190,120,.25) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 90%,rgba(100,160,80,.20) 0%,transparent 45%),
+    #eff0e5;
+}
+.paper-green::before{background:repeating-linear-gradient(0deg,transparent 0,transparent 28px,rgba(100,130,80,.06) 28px,rgba(100,130,80,.06) 29px)!important;}
+
+.holes{position:fixed;top:0;bottom:0;left:28px;display:flex;flex-direction:column;
+  justify-content:space-around;padding:60px 0;z-index:2;pointer-events:none;}
+.hole{width:18px;height:18px;border-radius:50%;background:rgba(150,110,60,.35);box-shadow:inset 0 1px 4px rgba(0,0,0,.30);}
+.hole.g{background:rgba(100,130,60,.30);}
+
+.inner{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:56px 52px 80px;}
+.inner::before{content:'';position:absolute;top:0;bottom:0;left:90px;width:2px;
+  background:rgba(180,80,80,.28);pointer-events:none;}
+.inner.gline::before{background:rgba(60,120,60,.25)!important;}
+
+.back-btn{display:inline-flex;align-items:center;gap:8px;margin-bottom:36px;
+  background:none;border:none;cursor:pointer;font-size:.82rem;letter-spacing:.14em;
+  text-transform:uppercase;color:#7a4a18;font-weight:600;font-family:'Lora',serif;transition:color .2s;}
+.back-btn::before{content:'←';font-size:1rem;}
+.back-btn:hover{color:#8b1a1a;}
+.back-btn.g{color:#3a5a18;}.back-btn.g:hover{color:#1a5c1a;}
+
+.page-heading{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,3.8rem);
+  font-weight:700;color:#2a1505;letter-spacing:.04em;text-align:center;margin-bottom:6px;}
+.page-heading.g{color:#1a2e08;}
+
+.divider{display:flex;align-items:center;gap:14px;margin:16px 0 40px;}
+.div-line{flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(150,100,30,.45),transparent);}
+.div-line.g{background:linear-gradient(to right,transparent,rgba(80,130,40,.40),transparent);}
+.div-icon{font-size:1.3rem;}
+
+/* historia */
+.story{font-size:1.05rem;line-height:2;color:#2a1a08;text-align:justify;hyphens:auto;}
+.story p{margin-bottom:1.6em;text-indent:2.2em;}
+.story p:first-child{text-indent:0;}
+.story p:first-child::first-letter{
+  font-family:'Playfair Display',serif;font-size:3.6rem;font-weight:700;
+  color:#8b1a1a;float:left;line-height:.78;margin-right:8px;margin-top:4px;}
+.story-fin{text-align:center;font-family:'Playfair Display',serif;
+  font-style:italic;color:#8b1a1a;font-size:1.1rem;margin-top:12px;letter-spacing:.06em;}
+
+/* galería — imágenes en su tamaño natural, bien enmarcadas */
+.gallery{display:flex;flex-wrap:wrap;gap:20px;margin-top:8px;justify-content:flex-start;align-items:flex-start;}
+.gallery-item{
+  background:#fdf6e3;
+  border:3px solid #e8d8a8;
+  border-radius:4px;
+  padding:8px;
+  box-shadow:0 4px 16px rgba(0,0,0,.22);
+  transition:transform .25s,box-shadow .25s;
+  display:inline-block;
+}
+.gallery-item:hover{transform:scale(1.05) rotate(1deg);box-shadow:0 8px 28px rgba(0,0,0,.38);}
+.gallery-item img{
+  display:block;
+  max-width:160px;
+  max-height:160px;
+  width:auto;height:auto;
+  border-radius:2px;
+}
+
+/* metas */
+.metas-list{list-style:none;padding:0;}
+.metas-list li{display:flex;align-items:flex-start;gap:16px;padding:16px 0;
+  border-bottom:1px solid rgba(80,120,40,.18);font-size:1rem;line-height:1.7;color:#1e3008;}
+.metas-list li:last-child{border-bottom:none;}
+.mn{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;
+  color:#2a5c2a;min-width:32px;line-height:1.2;}
+.metas-fin{text-align:center;font-family:'Playfair Display',serif;
+  font-style:italic;color:#2a5c2a;font-size:1.05rem;margin-top:36px;letter-spacing:.06em;}
+
+@media(max-width:700px){
+  .cloth{width:180px;height:270px;}
+  .cards-row{flex-direction:column;align-items:center;gap:44px;}
+  .envelope{width:82vw!important;max-width:300px;}
+  .env-btn.left .envelope,.env-btn.right .envelope{transform:none!important;}
+  .inner{padding:44px 24px 60px;}.inner::before{left:44px;}
+  .holes{left:8px;}
+  .gallery{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));}
+  .anim-env{width:85vw;}
+}
+@media(prefers-reduced-motion:reduce){
+  .envelope,.gallery img{transition:none;}
+  .anim-flap,.anim-letter{transition:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- sin overlay separado -->
+
+<!-- ════════ MESA PRINCIPAL ════════ -->
+<div id="home" class="screen active">
+  <div class="cloth"></div>
+  <div class="deco-corner">
+    <div class="branch">🌿</div>
+    <div class="bowl">🪨🪨</div>
+  </div>
+  <div class="deco2"><span>🕯️</span><span>📜</span></div>
+
+  <h1 class="main-title">
+    <span>Bienvenido a</span>
+    Mi Historia
+  </h1>
+
+  <div class="cards-row">
+
+    <!-- Imágenes -->
+    <button class="env-btn left" onclick="openCard(this,'imagenes')">
+      <div class="envelope">
+        <div class="env-body-rect">
+          <span class="env-label">Imágenes</span>
+          <div class="env-flap">
+            <div class="env-flap-tri" style="border-bottom-color:#d4c8a2"></div>
+          </div>
+        </div>
+        <div class="env-seal" style="background:var(--red)">🖼️</div>
+      </div>
+    </button>
+
+    <!-- Historia -->
+    <button class="env-btn center" onclick="openCard(this,'historia')">
+      <div class="envelope">
+        <div class="env-body-rect">
+          <span class="env-label">Historia</span>
+          <div class="env-flap">
+            <div class="env-flap-tri" style="border-bottom-color:#c8b870"></div>
+          </div>
+        </div>
+        <div class="env-seal" style="background:var(--gold)">📖</div>
+      </div>
+    </button>
+
+    <!-- Metas -->
+    <button class="env-btn right" onclick="openCard(this,'metas')">
+      <div class="envelope">
+        <div class="env-body-rect">
+          <span class="env-label">Metas</span>
+          <div class="env-flap">
+            <div class="env-flap-tri" style="border-bottom-color:#b8c8a2"></div>
+          </div>
+        </div>
+        <div class="env-seal" style="background:var(--green)">🎯</div>
+      </div>
+    </button>
+
+  </div>
+  <p class="foot-home">© 2026 &nbsp;·&nbsp; Amaro</p>
+</div>
+
+<!-- ════════ HISTORIA ════════ -->
+<div id="historia" class="screen paper-page">
+  <div class="holes">
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div>
+  </div>
+  <div class="inner">
+    <button class="back-btn" onclick="goHome()">Volver</button>
+    <h1 class="page-heading">Historia</h1>
+    <div class="divider"><div class="div-line"></div><span class="div-icon">📖</span><div class="div-line"></div></div>
+    <div class="story">
+      <p>Mi historia comienza así: me llamo Amaro, tengo tres hermanos y dos perros. Nací en Santiago, en una casa mediana al lado de mis abuelas.</p>
+      <p>Después de dos años en Santiago, mi familia se fue a Puerto Varas a buscar arriendos de casas para mudarse. Cuando encontraron bastantes opciones, se devolvieron a Santiago y empezaron a comunicarse con los arrendadores. Cuando consiguieron arriendo, se mudaron indefinidamente a Puerto Varas.</p>
+      <p>Cuando llegamos a la casa arrendada, era mediana y tenía dos pisos. Nos habíamos mudado para apoyar a mi hermano mayor en su deporte. Después de cuatro años en Puerto Varas, mi hermano mayor se fue a Santiago para seguir con su deporte de atletismo.</p>
+      <p>Antes de que se fuera, se nos murió una mascota llamada Polo. Después adoptamos a una gata y la llamamos Isis. Más adelante también adoptamos a un perro y lo llamamos Loki.</p>
+      <p>Cuando se fue mi hermano mayor, nos quedamos mis padres, mi otro hermano y yo en Puerto Varas. Ahora tengo 11 años, sigo viviendo aquí y hago el deporte de rugby.</p>
+      <p>Mi hermano mayor nos visita cada algunos meses. Se hizo muy famoso, es influencer y entrenador de atletismo. A veces es el mejor atleta que conozco, ahora tiene 20 años y tiene novia. Mi otro hermano es basquetbolista y tiene 14 años.</p>
+      <p class="story-fin">Y esa es mi historia.<br>Fin.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ IMÁGENES ════════ -->
+<div id="imagenes" class="screen paper-page">
+  <div class="holes">
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div>
+  </div>
+  <div class="inner">
+    <button class="back-btn" onclick="goHome()">Volver</button>
+    <h1 class="page-heading">Imágenes</h1>
+    <div class="divider"><div class="div-line"></div><span class="div-icon">🖼️</span><div class="div-line"></div></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</div>
+
+<!-- ════════ METAS ════════ -->
+<div id="metas" class="screen paper-page paper-green">
+  <div class="holes">
+    <div class="hole g"></div><div class="hole g"></div><div class="hole g"></div>
+    <div class="hole g"></div><div class="hole g"></div><div class="hole g"></div>
+    <div class="hole g"></div><div class="hole g"></div>
+  </div>
+  <div class="inner gline">
+    <button class="back-btn g" onclick="goHome()">Volver</button>
+    <h1 class="page-heading g">Metas</h1>
+    <div class="divider">
+      <div class="div-line g"></div><span class="div-icon">🎯</span><div class="div-line g"></div>
+    </div>
+    <ul class="metas-list">
+      <li><span class="mn">1</span><span>Ser muy bueno en mi deporte favorito: el Rugby.</span></li>
+      <li><span class="mn">2</span><span>Tener una casa propia o un arriendo propio.</span></li>
+      <li><span class="mn">3</span><span>Que mis padres vivan más de 80 años.</span></li>
+      <li><span class="mn">4</span><span>Trabajar o tener una empresa que me pague más de 30.000 pesos por semana.</span></li>
+      <li><span class="mn">5</span><span>Que mi hermano mayor llegue a más de 1 millón de seguidores en sus redes sociales.</span></li>
+      <li><span class="mn">6</span><span>Que la empresa de mi hermano mayor sea exitosa.</span></li>
+      <li><span class="mn">7</span><span>Que mi segundo hermano llegue a la NBA.</span></li>
+      <li><span class="mn">8</span><span>Darle a mi familia un almuerzo caro.</span></li>
+    </ul>
+    <p class="metas-fin">Esas son mis metas.<br>Fin.</p>
+  </div>
+</div>
+
+<script>
+/* ── FOTOS ── */
+const photos=["/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIAD4ALgMBIgACEQEDEQH/xAAuAAEBAQEBAQAAAAAAAAAAAAAEAwIBAAUBAQEBAQAAAAAAAAAAAAAAAAECAAP/2gAMAwEAAhADEAAAACeimOmMd3spMzsuznSGmsQ5uVSDp8xJS5z0bqvkuuDwzmbZGVdu+aHR/8QAJBAAAgMAAgICAQUAAAAAAAAAAQIAAxESIQQTIjEUEEFRcZH/2gAIAQEAAT8AB+jssJP0xhXljR3WtvueEylXIjOq97+lQ5Bv6g3RPHqDli4ldVdLEjrZYbN6Ep/GxUNfc8j1KyqigGfhOE5bMNKn5co9ztx0ZAxye1LCSP8AZcqkoxYdCe221eKkcZarqcEt5Hj2Ooo6ieTZUMBjOttigg/yZUWZrOK/ESlg1b42NpiXKwzO4jDO4zEuJYgReQs0zxygRuTH5CeFvzAQGMXrtPIZ39SvyKwvY0xvWwFaSysIB33sFamsDjPGstSwhDL+Zdi+HlK1JXQRFLKdBjFmOkzk+ZyMqqs0FSJX4ru6l8yWr63ZR+xn/8QAGREBAQADAQAAAAAAAAAAAAAAAAERMVEQ/9oACAECAQE/AMppNLpiIrvvUf/EABwRAAICAgMAAAAAAAAAAAAAAAABESECMRAyQf/aAAgBAwEBPwCENWZXkLsTlI3I3fO1oflDP//Z","/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIAEgANQMBIgACEQEDEQH/xAAuAAACAwEBAAAAAAAAAAAAAAAAAwIEBQEGAQEBAQAAAAAAAAAAAAAAAAAAAQL/2gAMAwEAAhADEAAAANJ9iITVImxfBpwKnfPXM3RszzLNFeDvSzFhgOo9r0uVWaL66xVYpErHolFxFLSFxpXEWKF0mhrNTVAx9oDMAT//xAAnEAACAgMAAgEEAQUAAAAAAAABAgADBBEhEhMxBRQiQSMQFTJCUf/aAIAQEAAT8AyzIGSAAfGKbCxG2ERW6S8NFrA6tgptVgTZz+gENnSNCewdnkCNEan3BT4Tc+6fn4Rspgf8Ylxb/XUbXsPIqKegDk13oEFZ0NAanqPSAIcd/kgRARsGU5N5XZsMxcm26zx3FGgJmWWLcArEDUS/J9mvNvmJbzsazRiIvjyYqep/IsIt4YcMzbP5VAPSIztWyqW7Futcs4bQWf3GszHLXgJ+pZ/FY1fSf1LDfjIrIvCOyhfubqrLB8JPqNafod1MNVOInBMiqnzPdH9iUNXQOKZVVXkW+07Bl1o8vUV5/2MRXYor2fFZlN7q0BB7EdKAiAkkw4yWszHyUylFvazxG5Y1mHo6jW25doRB2JiXJ+VjDepZbbWQu9ktyU4Fuw9jTLFy2nxefTsO7H8/MTMxbLOouzqYmDkUZC2FZclhH4iW/Try6Mo+GgR/Ec7qW4N1jliJ//EABkRAQEBAQEBAAAAAAAAAAAAAAEAEQISIP/aAAgBAgEBPwDyliWR1k9CWKWR8//EABsRAQADAQADAAAAAAAAAAAAAAEAAhEhEiAx/9oACAEDAQE/APIZor2bixoW+SlEestg9haLHvp//9k=","/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIAD4ALgMBIgACEQEDEQH/xAAtAAADAQEBAAAAAAAAAAAAAAABAwQAAgUBAQEBAAAAAAAAAAAAAAAAAAABAv/aAAwDAQACEAMQAAAAgck410c4E9KaA56jpuvqDegqvMxMPPJLFTYnfM8o4GCBj//EACIQAAMBAAAGAwEBAAAAAAAAAAABAhEDEhMhIjEQQVEEcf/aAAgBAQABPwCl512JqHGV9CmXLe9yOFVPMOglNa+6KX6Y/v4TnGsI4jnhv9FxtXdDLe09ERDp4dG/R0LOjRKakR/Om7PFa99ntDE218SuSH5Y2cF1zKbLrEcyTPbf+mIpp8ufSE7adfgqb9s04fedZKWotzWYhU1s52ZiGjhvxQhP400//8QAFBEBAAAAAAAAAAAAAAAAAAAAMP/aAAgBAgEBPwBP/8QAFBEBAAAAAAAAAAAAAAAAAAAAMP/aAAgBAwEBPwBP/9k=","/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEABsbGxscGx4hIR4qLSgtKj04MzM4PV1CR0JHQl2NWGdYWGdYjX2Xe3N7l33gsJycsOD/2c7Z//////////////8BGxsbGxwbHiEhHiotKC0qPTgzMzg9XUJHQkdCXY1YZ1hYZ1iNfZd7c3uXfeCwnJyw4P/Zztn////////////////CABEIAD4ALgMBIgACEQEDEQH/xAAvAAADAQEBAAAAAAAAAAAAAAADBAUCAAEBAAMBAQAAAAAAAAAAAAAAAAACAwEE/9oADAMBAAIQAxAAAABvXnI00gyugFtclLG1SmcrTkGq680NQMPF+J1E82HWswm9ofpFK3L5MaUSxzqajf8A/8QAJBABAAICAQMDBQAAAAAAAAAAAQACAxESBCExEyJBECQyUWH/2gAIAQEAAT8AKzU6h+4Cax/JMvp1IHL6bJmN9SwqpLe6+pY0ELjA3OFMhdrrZ5ZfNUxvF8TD7ncvbmzeyYVbaJdx48aVDdvM6rGUo8fEolMS/uYPCzg/LOmal5eos61qYUmR7VqSuq1CM3qVz401y7zrM1W2pi1a+17E1V8Wnr12DLMyUx47FuRtIu1WYkI6T8pe65T+RtsJlR3GEqz/xAAbEQADAAMBAQAAAAAAAAAAAAAAARECIUESMf/aAAgBAgEBPwAwkdMpdEPmjp5SR0hg21syUY0f/8QAHBEAAwADAAMAAAAAAAAAAAAAAAECEQMhQRMx/9oACAEDAQE/ADJdxSIJpbZZ92cPSTatnCzJFJ6IO0I//9k="];
+
+const g=document.getElementById('gallery');
+photos.forEach((b,i)=>{
+  const wrap=document.createElement('div');
+  wrap.className='gallery-item';
+  const img=document.createElement('img');
+  img.src='data:image/jpeg;base64,'+b;
+  img.alt='Foto '+(i+1);
+  wrap.appendChild(img);
+  g.appendChild(wrap);
+});
+
+/* ── NAVEGACIÓN CON ANIMACIÓN EN LA CARTA ── */
+let navPending=null;
+
+function openCard(btn, dest){
+  if(navPending) return; // evitar doble clic
+  navPending=dest;
+
+  // 1. Animar la solapa: agregar clase "opening" al botón
+  btn.classList.add('opening');
+
+  // 2. Esperar a que la solapa abra, luego ir a la página
+  setTimeout(()=>{
+    showScreen(dest);
+    // 3. Quitar la clase después de navegar (reset para cuando vuelva)
+    btn.classList.remove('opening');
+    navPending=null;
+  }, 700);
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goHome(){
+  // cerrar todas las solapas antes de mostrar home
+  document.querySelectorAll('.env-btn').forEach(b=>b.classList.remove('opening'));
+  showScreen('home');
+}
+</script>
+</body>
+</html>
